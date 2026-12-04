@@ -1,23 +1,23 @@
-import java.util.*;
-
 class Solution {
     public boolean isPalindrome(ListNode head) {
 
-        ArrayList<Integer> arr = new ArrayList<>();
+        int arr[] = new int[100000];
+        int i = 0;
 
         ListNode temp = head;
 
         while (temp != null) {
-            arr.add(temp.val);
+            arr[i] = temp.val;
+            i++;
             temp = temp.next;
         }
 
         int left = 0;
-        int right = arr.size() - 1;
+        int right = i - 1;
 
         while (left < right) {
 
-            if (!arr.get(left).equals(arr.get(right))) {
+            if (arr[left] != arr[right]) {
                 return false;
             }
 
